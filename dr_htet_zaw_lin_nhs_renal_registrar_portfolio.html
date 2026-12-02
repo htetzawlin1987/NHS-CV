@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Htet Zaw Lin | NHS Renal Medicine Registrar Portfolio</title>
+  <meta name="description" content="Clinical portfolio of Dr. Htet Zaw Lin, MBBS, M.Med.Sc, MRCP (UK), PGCert MedEd — Senior Clinical Fellow & aspiring NHS Renal Medicine Registrar with a subspecialty interest in Renal Vasculitis." />
+
+  <!-- Editorial & Modern Medical Typography (Inter + Playfair Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (PURE CSS3 — NO FRAMEWORKS)
+       ========================================================================== */
+    :root {
+      /* Palette — Light Editorial Clinical Theme */
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #eef4fa;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --border-subtle: rgba(15, 41, 74, 0.09);
+      --border-strong: rgba(15, 41, 74, 0.18);
+
+      --text-primary: #0b1f3a;
+      --text-secondary: #3b516b;
+      --text-muted: #647b96;
+
+      /* NHS Sapphire, Clinical Teal, Royal Indigo & Gold Accents */
+      --brand-navy: #071e3d;
+      --brand-nhs: #005eb8;
+      --brand-sapphire: #1d4ed8;
+      --brand-teal: #0d9488;
+      --brand-cyan: #06b6d4;
+      --brand-indigo: #4338ca;
+      --brand-gold: #d97706;
+      --brand-gold-soft: #fef3c7;
+      --brand-emerald: #059669;
+
+      /* Rich Signature Gradients */
+      --grad-hero: linear-gradient(135deg, #06162e 0%, #0a2d5e 42%, #0c4f7a 75%, #0d7a7c 100%);
+      --grad-primary: linear-gradient(135deg, #005eb8 0%, #0d9488 100%);
+      --grad-royal: linear-gradient(135deg, #0a2540 0%, #1d4ed8 55%, #0891b2 100%);
+      --grad-gold: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+      --grad-card-glow: linear-gradient(135deg, rgba(0, 94, 184, 0.08), rgba(13, 148, 136, 0.08));
+      --grad-badge: linear-gradient(135deg, rgba(0, 94, 184, 0.12), rgba(6, 182, 212, 0.15));
+
+      /* Elevation & Radii */
+      --shadow-sm: 0 2px 10px rgba(7, 30, 61, 0.05);
+      --shadow-md: 0 10px 30px rgba(7, 30, 61, 0.08);
+      --shadow-lg: 0 20px 50px rgba(7, 30, 61, 0.13);
+      --shadow-glow: 0 12px 35px rgba(0, 94, 184, 0.22);
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+
+      /* Layout & Motion */
+      --container-max: 1180px;
+      --nav-height: 76px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dark Clinical Luxury Theme */
+    [data-theme="dark"] {
+      --bg-page: #07111f;
+      --bg-surface: #0f1d32;
+      --bg-surface-soft: #152640;
+      --bg-glass: rgba(11, 23, 41, 0.85);
+      --border-subtle: rgba(148, 193, 255, 0.12);
+      --border-strong: rgba(148, 193, 255, 0.24);
+
+      --text-primary: #f1f6fc;
+      --text-secondary: #bfd0e6;
+      --text-muted: #8ca5c4;
+
+      --brand-gold-soft: rgba(245, 158, 11, 0.16);
+      --grad-card-glow: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(20, 184, 166, 0.1));
+      --grad-badge: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(20, 184, 166, 0.2));
+
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & GLOBAL ACCESSIBILITY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.1rem, 4vw, 2.25rem);
+    }
+
+    /* Reading Progress Bar at Top */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #0d9488, #f59e0b);
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       3. STICKY GLASSMORPHIC NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(0, 94, 184, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--brand-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--brand-nhs);
+      background: var(--grad-badge);
+    }
+
+    [data-theme="dark"] .nav-link:hover,
+    [data-theme="dark"] .nav-link.active {
+      color: #67e8f9;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand-teal);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      width: 100%;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      padding: 1rem 1.25rem 1.5rem;
+      z-index: 999;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      animation: slideDown 0.25s var(--ease-out);
+    }
+
+    .mobile-drawer .nav-link {
+      padding: 0.85rem 1rem;
+      font-size: 0.96rem;
+      border-radius: 12px;
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION — RICH GRADIENT MESH & CREDENTIAL SHOWCASE
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: calc(var(--nav-height) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(3.5rem, 8vw, 6rem);
+      background: var(--grad-hero);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Decorative Floating Gradient Orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, #06b6d4 0%, rgba(6, 182, 212, 0) 70%);
+    }
+
+    .hero-orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -140px;
+      left: -80px;
+      background: radial-gradient(circle, #3b82f6 0%, rgba(59, 130, 246, 0) 70%);
+      animation-delay: -5s;
+    }
+
+    .hero-orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 40%;
+      left: 46%;
+      background: radial-gradient(circle, #f59e0b 0%, rgba(245, 158, 11, 0) 72%);
+      opacity: 0.22;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.09); }
+    }
+
+    /* Subtle Geometric Grid Overlay */
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #a5f3fc;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseRing 2.2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5vw, 3.85rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-credentials {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+      font-weight: 600;
+      color: #7dd3fc;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-summary {
+      font-size: clamp(0.98rem, 1.35vw, 1.07rem);
+      color: rgba(241, 246, 252, 0.9);
+      max-width: 62ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #f0f9ff;
+    }
+
+    .hero-tag.highlight {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.2));
+      border-color: rgba(252, 211, 77, 0.48);
+      color: #fef3c7;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.28s var(--ease-out);
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(6, 182, 212, 0.48);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* Right-side Hero Dossier Card */
+    .hero-dossier {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px rgba(3, 12, 28, 0.36);
+    }
+
+    .dossier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .dossier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-tile {
+      background: rgba(7, 22, 46, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .stat-number {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      color: #bae6fd;
+      font-weight: 500;
+    }
+
+    .reg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .reg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 0.84rem;
+    }
+
+    .reg-row span:first-child {
+      color: rgba(224, 242, 254, 0.82);
+    }
+
+    .reg-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(6, 182, 212, 0.22);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .reg-code:hover {
+      background: rgba(6, 182, 212, 0.4);
+    }
+
+    /* ==========================================================================
+       5. SHARED SECTION STYLING & HEADERS
+       ========================================================================== */
+    .section {
+      padding: clamp(3.5rem, 7vw, 5.75rem) 0;
+      position: relative;
+    }
+
+    .section-tinted {
+      background: linear-gradient(180deg, var(--bg-surface-soft) 0%, var(--bg-page) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: clamp(2rem, 4.5vw, 3.2rem);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-teal);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--grad-primary);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Reusable Elevated Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(13, 148, 136, 0.32);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. SECTION 1 — EDUCATIONAL BACKGROUND
+       ========================================================================== */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .edu-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .edu-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--grad-primary);
+    }
+
+    .edu-card.featured::before {
+      background: var(--grad-gold);
+    }
+
+    .edu-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .edu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--grad-card-glow);
+      color: var(--brand-nhs);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    [data-theme="dark"] .edu-icon {
+      color: #38bdf8;
+    }
+
+    .edu-year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: var(--grad-badge);
+      color: var(--brand-nhs);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .edu-year {
+      color: #67e8f9;
+    }
+
+    .edu-degree {
+      font-size: 1.24rem;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-inst {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--brand-teal);
+      margin-bottom: 0.45rem;
+    }
+
+    .edu-detail {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .registration-strip {
+      margin-top: 1.8rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reg-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .reg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       7. SECTION 2 — OVERSEAS & NHS CLINICAL EXPERIENCE (FILTERABLE TIMELINE)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+      min-height: 40px;
+    }
+
+    .filter-btn.active {
+      background: var(--grad-primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 94, 184, 0.25);
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #005eb8 0%, #0d9488 55%, #6366f1 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .timeline-item.hidden {
+      display: none;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 1.7rem;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 4px solid var(--brand-nhs);
+      box-shadow: 0 0 0 4px rgba(0, 94, 184, 0.14);
+      z-index: 2;
+    }
+
+    .timeline-item[data-category="nhs"] .timeline-dot {
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.22);
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .exp-role {
+      font-size: 1.28rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-org {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brand-nhs);
+    }
+
+    [data-theme="dark"] .exp-org {
+      color: #60a5fa;
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-nhs {
+      background: linear-gradient(135deg, #005eb8, #0072ce);
+      color: #ffffff;
+    }
+
+    .badge-overseas {
+      background: var(--grad-badge);
+      color: var(--brand-teal);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+    }
+
+    [data-theme="dark"] .badge-overseas {
+      color: #5eead4;
+    }
+
+    .badge-date {
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .exp-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.65rem 1.25rem;
+      margin-top: 0.85rem;
+    }
+
+    .exp-points li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-teal);
+    }
+
+    /* Procedural Competencies Showcase Strip */
+    .procedures-box {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      background: var(--grad-card-glow);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .procedures-title {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chip-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .proc-chip {
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .proc-chip.renal {
+      border-color: rgba(13, 148, 136, 0.45);
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.12), rgba(0, 94, 184, 0.08));
+    }
+
+    /* ==========================================================================
+       8. SECTION 3 — ALTERNATIVE COMPETENCY SIGN-OFF (SIGNATURE SPOTLIGHT)
+       ========================================================================== */
+    .competency-banner {
+      border-radius: var(--radius-lg);
+      padding: clamp(1.8rem, 4.5vw, 3.2rem);
+      background: var(--grad-royal);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .competency-banner::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -110px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.34), rgba(245, 158, 11, 0) 70%);
+      pointer-events: none;
+    }
+
+    .competency-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .verified-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.25));
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fef3c7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .competency-title {
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
+
+    .competency-desc {
+      color: rgba(240, 249, 255, 0.9);
+      font-size: 0.98rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .competency-checklist {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+    }
+
+    .check-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-card h4 {
+      font-family: "Inter", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.18rem;
+    }
+
+    .check-card p {
+      font-size: 0.84rem;
+      color: rgba(224, 242, 254, 0.88);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       9. SECTION 4 — COURSES & CERTIFICATIONS
+       ========================================================================== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .course-cat {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 0.28rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--grad-badge);
+      color: var(--brand-nhs);
+    }
+
+    [data-theme="dark"] .course-cat {
+      color: #67e8f9;
+    }
+
+    .course-cat.renal {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.16), rgba(6, 182, 212, 0.16));
+      color: var(--brand-teal);
+    }
+
+    .course-cat.life-support {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.12), rgba(249, 115, 22, 0.14));
+      color: #be123c;
+    }
+
+    [data-theme="dark"] .course-cat.life-support {
+      color: #fda4af;
+    }
+
+    .course-title {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .course-provider {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .course-date {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       10. SECTION 5 — RESEARCH & PUBLICATIONS
+       ========================================================================== */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .pub-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .pub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .pub-badge {
+      padding: 0.28rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .pub-badge.first-author {
+      background: var(--grad-primary);
+      color: #ffffff;
+    }
+
+    .pub-badge.award {
+      background: var(--grad-gold);
+      color: #ffffff;
+    }
+
+    .pub-badge.indexed {
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pub-title {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .pub-citation {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .pub-ids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--brand-teal);
+    }
+
+    .copy-cite-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .copy-cite-btn:hover {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       11. SECTION 6 — QUALITY IMPROVEMENT PROJECT (QIP & PDSA CYCLES)
+       ========================================================================== */
+    .qip-hero-card {
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 3.5vw, 2.4rem);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qip-hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--grad-primary);
+    }
+
+    .qip-setting {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-teal);
+      margin-bottom: 0.55rem;
+    }
+
+    .qip-title {
+      font-size: clamp(1.38rem, 2.4vw, 1.85rem);
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .smart-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .smart-item {
+      padding: 1rem;
+      border-radius: 14px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .smart-letter {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--grad-primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .smart-item h4 {
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .smart-item p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* 2-Cycle PDSA Grid */
+    .pdsa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pdsa-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .pdsa-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pdsa-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--grad-primary);
+      color: #ffffff;
+    }
+
+    .pdsa-step {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .pdsa-step strong {
+      color: var(--text-primary);
+    }
+
+    .qip-role-box {
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.6rem;
+      background: var(--grad-card-glow);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .qip-role-box strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       12. SECTION 7 — LEADERSHIP & MANAGEMENT SKILLS
+       ========================================================================== */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .lead-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .lead-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--grad-primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0, 94, 184, 0.24);
+    }
+
+    .lead-card h3 {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .lead-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .lead-highlight {
+      margin-top: auto;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-surface-soft);
+      border-left: 3.5px solid var(--brand-teal);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       13. RECRUITMENT & PRIVACY-SAFE FOOTER
+       ========================================================================== */
+    .recruitment-cta {
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 4.5vw, 3.25rem);
+      background: var(--grad-hero);
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .recruitment-cta h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .recruitment-cta p {
+      max-width: 64ch;
+      margin: 0 auto 1.65rem;
+      color: rgba(240, 249, 255, 0.88);
+      font-size: 0.98rem;
+    }
+
+    .privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.82rem;
+      color: #bae6fd;
+      margin-bottom: 1.5rem;
+    }
+
+    .site-footer {
+      padding: 2.25rem 0 2.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Custom Non-Blocking Toast Notification (No alert()) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      padding: 0.9rem 1.3rem;
+      border-radius: 14px;
+      background: #0a2540;
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE BREAKPOINTS (MOBILE, TABLET & PRINT)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: grid;
+      }
+
+      .hero-layout,
+      .competency-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .smart-grid {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      }
+
+      .pdsa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .edu-grid,
+      .leadership-grid,
+      .pub-card {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .timeline {
+        padding-left: 1.55rem;
+      }
+
+      .timeline-dot {
+        left: -1.55rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta-group .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Clean Print-to-PDF Stylesheet for NHS Interview Panels */
+    @media print {
+      .site-header, .mobile-drawer, .scroll-progress, .filter-tabs, .copy-cite-btn, .hero-cta-group, .toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+      .hero, .competency-banner, .recruitment-cta {
+        background: #0a2540 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .section {
+        padding: 1.8rem 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Reading Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="Dr. Htet Zaw Lin Home">
+        <div class="brand-monogram">HZL</div>
+        <div class="brand-text">
+          <span class="brand-name">Dr. Htet Zaw Lin</span>
+          <span class="brand-sub">NHS Renal Medicine</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Portfolio Navigation">
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#competency" class="nav-link">Alternative Cert</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#qip" class="nav-link">QIP</a>
+        <a href="#leadership" class="nav-link">Leadership</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="printBtn" title="Print or Save as PDF" aria-label="Print or save portfolio as PDF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Theme" aria-label="Toggle color theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#education" class="nav-link">1. Educational Background</a>
+    <a href="#experience" class="nav-link">2. Overseas &amp; NHS Experience</a>
+    <a href="#competency" class="nav-link">3. Alternative Competency Sign-Off</a>
+    <a href="#courses" class="nav-link">4. Courses &amp; Certifications</a>
+    <a href="#research" class="nav-link">5. Research &amp; Publications</a>
+    <a href="#qip" class="nav-link">6. Quality Improvement Project</a>
+    <a href="#leadership" class="nav-link">7. Leadership &amp; Management</a>
+  </nav>
+
+  <!-- ========================================================================
+       HERO & EXECUTIVE SUMMARY
+       ======================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div>
+          <h1 class="hero-title">Dr. Htet Zaw Lin</h1>
+          <p class="hero-credentials">MBBS &bull; M.Med.Sc (Internal Medicine) &bull; MRCP (UK) &bull; PGCert MedEd (HESG/RCSEd)</p>
+
+          <p class="hero-summary">
+            Dedicated Internal Medicine and Nephrology physician with over <strong>15 years of clinical experience</strong> across UK NHS teaching hospitals and international tertiary referral centres. Currently serving as a Senior Clinical Fellow in General Internal Medicine and Renal Resident Doctor at New Cross Hospital, Wolverhampton, with signed-off IMT Alternative Competencies and a strong subspecialty focus in <strong>Renal Vasculitis</strong>, acute dialysis care, and medical education.
+          </p>
+
+          <div class="hero-tags">
+            <span class="hero-tag highlight">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Alternative Competency Signed Off
+            </span>
+            <span class="hero-tag">Subspecialty Interest: Renal Vasculitis</span>
+            <span class="hero-tag">Tier 2 GIM On-Call Rota</span>
+            <span class="hero-tag">Wolverhampton, West Midlands, UK</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#competency" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              View Alternative Competency
+            </a>
+            <a href="#experience" class="btn btn-glass">
+              Explore Clinical Track Record
+            </a>
+          </div>
+        </div>
+
+        <!-- Executive Clinical Dossier Card -->
+        <aside class="hero-dossier" aria-label="Professional Credentials Snapshot">
+          <div class="dossier-header">
+            <div>
+              <div style="font-size:0.78rem; color:#bae6fd; text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">NHS Registrar Portfolio</div>
+              <div style="font-family:'Playfair Display',Georgia,serif; font-size:1.3rem; font-weight:700;">Clinical Credentials</div>
+            </div>
+            <span class="dossier-badge">GMC Registered</span>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="stat-tile">
+              <div class="stat-number">15+</div>
+              <div class="stat-label">Years Clinical Experience</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number">3+ Yrs</div>
+              <div class="stat-label">Dedicated Nephrology</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Research &amp; Publications</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number">2 Cycles</div>
+              <div class="stat-label">NHS Renal Ward QIP</div>
+            </div>
+          </div>
+
+          <div class="reg-list">
+            <div class="reg-row">
+              <span>GMC Registration (UK)</span>
+              <button class="reg-code" data-copy="8144238" title="Click to copy GMC number">8144238</button>
+            </div>
+            <div class="reg-row">
+              <span>UK Kidney Association (UKKA)</span>
+              <button class="reg-code" data-copy="4050" title="Click to copy UKKA membership number">#4050</button>
+            </div>
+            <div class="reg-row">
+              <span>MRCP (UK) Diploma</span>
+              <span class="reg-code" style="cursor:default;">Mar 2025</span>
+            </div>
+            <div class="reg-row">
+              <span>Current NHS Trust</span>
+              <span style="font-weight:600; font-size:0.82rem; color:#ffffff; text-align:right;">Royal Wolverhampton NHS</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 1: EDUCATIONAL BACKGROUND
+         ======================================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <div class="section-kicker">01 &bull; Academic Foundations</div>
+          <h2 class="section-title">Educational Background</h2>
+          <p class="section-lead">
+            Comprehensive postgraduate medical qualifications spanning Internal Medicine, Royal College membership, and formal Master's-level accreditation in Medical Education.
+          </p>
+        </header>
+
+        <div class="edu-grid">
+          <!-- MRCP (UK) -->
+          <article class="card edu-card featured reveal">
+            <div>
+              <div class="edu-top">
+                <div class="edu-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <span class="edu-year">25 March 2025</span>
+              </div>
+              <h3 class="edu-degree" style="margin-top:0.85rem;">MRCP (UK)</h3>
+              <div class="edu-inst">Federation of Royal Colleges of Physicians of the United Kingdom</div>
+              <p class="edu-detail">
+                Full completion of Membership of the Royal Colleges of Physicians of the UK, confirming postgraduate clinical knowledge, diagnostic reasoning, and PACES bedside excellence for Higher Specialty Training entry.
+              </p>
+            </div>
+          </article>
+
+          <!-- PGCert Medical Education -->
+          <article class="card edu-card featured reveal">
+            <div>
+              <div class="edu-top">
+                <div class="edu-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <span class="edu-year">October 2026</span>
+              </div>
+              <h3 class="edu-degree" style="margin-top:0.85rem;">Postgraduate Certificate in Medical Education (60 Credits)</h3>
+              <div class="edu-inst">Health Education Support Group (HESG) &bull; Accredited by RCSEd</div>
+              <p class="edu-detail">
+                Completed under the Medical Educators Development Programme with accreditation from The Royal College of Surgeons of Edinburgh (RCSEd), underpinning structured departmental teaching leadership.
+              </p>
+            </div>
+          </article>
+
+          <!-- M.Med.Sc -->
+          <article class="card edu-card reveal">
+            <div>
+              <div class="edu-top">
+                <div class="edu-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <span class="edu-year">January 2021</span>
+              </div>
+              <h3 class="edu-degree" style="margin-top:0.85rem;">M.Med.Sc (Internal Medicine)</h3>
+              <div class="edu-inst">University of Medicine 2, Yangon, Myanmar</div>
+              <p class="edu-detail">
+                Three-year higher specialist master's training in Internal Medicine encompassing acute medicine, intensive care, nephrology, cardiology, respiratory medicine, endocrinology, and infectious diseases.
+              </p>
+            </div>
+          </article>
+
+          <!-- MBBS -->
+          <article class="card edu-card reveal">
+            <div>
+              <div class="edu-top">
+                <div class="edu-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <span class="edu-year">March 2010</span>
+              </div>
+              <h3 class="edu-degree" style="margin-top:0.85rem;">M.B., B.S. (Bachelor of Medicine &amp; Surgery)</h3>
+              <div class="edu-inst">University of Medicine 1, Yangon, Myanmar</div>
+              <p class="edu-detail">
+                Primary medical qualification establishing broad clinical foundations across medicine, surgery, paediatrics, emergency care, and community health.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Professional Registrations & Memberships Bar -->
+        <div class="registration-strip reveal">
+          <div>
+            <strong style="font-size:0.95rem;">Active Licences &amp; Specialty Memberships</strong>
+            <p style="font-size:0.83rem; color:var(--text-muted);">Good standing across UK and international medical regulatory bodies</p>
+          </div>
+          <div class="reg-pill-group">
+            <span class="reg-pill">GMC: 8144238</span>
+            <span class="reg-pill">UKKA Member: 4050</span>
+            <span class="reg-pill">BMB Brunei: M-02552</span>
+            <span class="reg-pill">Myanmar Reg: 27876</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: OVERSEAS & NHS CLINICAL EXPERIENCE
+         ======================================================================== -->
+    <section id="experience" class="section section-tinted">
+      <div class="container">
+        <div class="filter-bar reveal">
+          <header class="section-header" style="margin-bottom:0;">
+            <div class="section-kicker">02 &bull; Clinical Progression</div>
+            <h2 class="section-title">NHS &amp; Overseas Experience</h2>
+            <p class="section-lead">
+              Progressive acute medicine and specialist nephrology practice across the UK NHS, Brunei Darussalam, and Myanmar.
+            </p>
+          </header>
+
+          <!-- Interactive Experience Filter -->
+          <div class="filter-tabs" role="tablist" aria-label="Filter clinical roles">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Roles (6)</button>
+            <button class="filter-btn" data-filter="nhs" role="tab" aria-selected="false">UK NHS</button>
+            <button class="filter-btn" data-filter="overseas" role="tab" aria-selected="false">Overseas</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="experienceTimeline">
+          <!-- NHS Role -->
+          <article class="timeline-item reveal" data-category="nhs">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Senior Clinical Fellow in General Internal Medicine &amp; Renal Resident Doctor</h3>
+                  <div class="exp-org">The Royal Wolverhampton NHS Trust, New Cross Hospital, United Kingdom</div>
+                </div>
+                <div class="exp-meta">
+                  <span class="badge badge-nhs">NHS Experience</span>
+                  <span class="badge badge-date">Dec 2025 – Present</span>
+                </div>
+              </div>
+              <p style="font-size:0.93rem; color:var(--text-secondary);">
+                Practising within a busy NHS teaching hospital across Geriatric Medicine and a dedicated <strong>Renal Resident Doctor rotation (April 2026 – July 2026)</strong>, while holding full responsibilities on the <strong>Tier 2 General Internal Medicine on-call rota</strong> (competent for Tier 3 GIM rota).
+              </p>
+              <ul class="exp-points">
+                <li>Deliver specialist inpatient renal care for AKI, CKD, dialysis-dependent kidney failure, electrolyte disorders, and complex multisystem diseases.</li>
+                <li>Independently assess and manage acutely unwell patients in ED, AMU, and inpatient wards; lead initial medical emergency responses.</li>
+                <li>Conduct post-take reviews, interpret complex clinical investigations, escalate deteriorating patients, and coordinate safe discharge planning.</li>
+                <li>Established and lead the weekly <strong>Renal Resident Doctor Teaching Programme</strong>, recruiting speakers and aligning sessions to trainee needs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Brunei Nephrology Role -->
+          <article class="timeline-item reveal" data-category="overseas">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Resident Medical Officer (Nephrology &amp; General Medicine)</h3>
+                  <div class="exp-org">Raja Isteri Pengiran Anak Saleha (RIPAS) Hospital, Brunei Darussalam</div>
+                </div>
+                <div class="exp-meta">
+                  <span class="badge badge-overseas">Overseas &bull; Tertiary Nephrology</span>
+                  <span class="badge badge-date">Nov 2022 – Nov 2025</span>
+                </div>
+              </div>
+              <p style="font-size:0.93rem; color:var(--text-secondary);">
+                Three years of dedicated specialist inpatient and outpatient nephrology and general medical care within Brunei's national tertiary referral hospital.
+              </p>
+              <ul class="exp-points">
+                <li>Managed comprehensive IPD and OPD caseloads covering AKI, CKD, dialysis-dependent kidney failure, hypertension, and complex electrolyte disorders.</li>
+                <li>Performed dialysis vascular access procedures (<strong>Internal Jugular &amp; Femoral dialysis lines</strong>), CVC insertion, endotracheal intubation, and ALS.</li>
+                <li>Led multidisciplinary ward rounds, coordinated specialist referrals, counselled patients and families, and supervised junior doctors and medical students.</li>
+                <li>Actively contributed to clinical governance through QIPs, clinical audits, structured teaching, and peer-reviewed publications.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Registrar Myanmar -->
+          <article class="timeline-item reveal" data-category="overseas">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Registrar in Internal Medicine</h3>
+                  <div class="exp-org">Academy General Hospital, Yangon, Myanmar</div>
+                </div>
+                <div class="exp-meta">
+                  <span class="badge badge-overseas">Overseas &bull; Registrar</span>
+                  <span class="badge badge-date">Feb 2021 – Nov 2022</span>
+                </div>
+              </div>
+              <ul class="exp-points">
+                <li>Managed acute and chronic inpatient/outpatient cardiovascular, respiratory, renal, endocrine, and infectious conditions.</li>
+                <li>Played a pivotal role caring for critically ill COVID-19 patients requiring intensive care support.</li>
+                <li>Performed lumbar puncture, pleural aspiration, ascitic drainage, central venous catheterisation, and arterial line insertion.</li>
+                <li>Led medical emergency responses, supervised junior clinicians, and contributed to audit, research, and bedside teaching.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Specialist Trainee Myanmar -->
+          <article class="timeline-item reveal" data-category="overseas">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Specialist Trainee in Internal Medicine</h3>
+                  <div class="exp-org">University of Medicine 2, Yangon, Myanmar</div>
+                </div>
+                <div class="exp-meta">
+                  <span class="badge badge-overseas">Overseas &bull; Higher Training</span>
+                  <span class="badge badge-date">Jan 2018 – Jan 2021</span>
+                </div>
+              </div>
+              <ul class="exp-points">
+                <li>Completed structured higher specialist rotations in acute medicine, ICU, nephrology, cardiology, respiratory, endocrinology, and infectious diseases.</li>
+                <li>Led cardiac arrest and sepsis responses, performed invasive bedside procedures, and delivered regular bedside clinical teaching.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Medical Officer -->
+          <article class="timeline-item reveal" data-category="overseas">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">Medical Officer</h3>
+                  <div class="exp-org">Myanmar Ministry of Health</div>
+                </div>
+                <div class="exp-meta">
+                  <span class="badge badge-overseas">Overseas &bull; Secondary Care</span>
+                  <span class="badge badge-date">Mar 2013 – Dec 2017</span>
+                </div>
+              </div>
+              <ul class="exp-points">
+                <li>Delivered secondary care across emergency medicine, internal medicine, surgery, paediatrics, and obstetrics &amp; gynaecology.</li>
+                <li>Managed emergencies, supported maternal/child health and vaccination initiatives, and promoted chronic disease prevention.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- General Practitioner -->
+          <article class="timeline-item reveal" data-category="overseas">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="exp-header">
+                <div>
+                  <h3 class="exp-role">General Practitioner</h3>
+                  <div class="exp-org">Academy Clinic, Myanmar</div>
+                </div>
+                <div class="exp-meta">
+                  <span class="badge badge-overseas">Overseas &bull; Primary Care</span>
+                  <span class="badge badge-date">Feb 2010 – Mar 2013</span>
+                </div>
+              </div>
+              <ul class="exp-points">
+                <li>Provided holistic primary care for all age groups covering acute illness, chronic disease management, minor surgical procedures, and mental health.</li>
+                <li>Worked collaboratively with multidisciplinary community teams to ensure continuity of patient-centred care.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Procedural Competencies Showcase -->
+        <div class="procedures-box reveal">
+          <h3 class="procedures-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand-teal)" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Core &amp; Advanced Procedural Competencies
+          </h3>
+          <div class="chip-cloud">
+            <span class="proc-chip renal">Internal Jugular Dialysis Line</span>
+            <span class="proc-chip renal">Femoral Dialysis Line</span>
+            <span class="proc-chip">Central Venous Catheterisation (CVC)</span>
+            <span class="proc-chip">Arterial Line Insertion</span>
+            <span class="proc-chip">Endotracheal Intubation</span>
+            <span class="proc-chip">Lumbar Puncture</span>
+            <span class="proc-chip">Pleural Aspiration</span>
+            <span class="proc-chip">Ascitic Drainage</span>
+            <span class="proc-chip">Advanced Life Support &amp; Resuscitation</span>
+            <span class="proc-chip">ABG Sampling &amp; Interpretation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: ALTERNATIVE COMPETENCY SIGN-OFF
+         ======================================================================== -->
+    <section id="competency" class="section">
+      <div class="container">
+        <div class="competency-banner reveal">
+          <div class="competency-grid">
+            <div>
+              <div class="verified-stamp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Verified &amp; Signed Off
+              </div>
+              <div class="section-kicker" style="color:#7dd3fc;">03 &bull; ST4 Higher Specialty Eligibility</div>
+              <h2 class="competency-title">Alternative Certificate of Competence Achieved</h2>
+              <p class="competency-desc">
+                I hold a formally completed and consultant-verified <strong>Alternative Certificate to Enter Higher Physician Specialty Training (IMT Stage 1 Equivalence)</strong>. Combined with full MRCP (UK) and active NHS Tier 2 General Internal Medicine experience, I am fully eligible and clinically prepared to step directly into an <strong>NHS Renal Medicine Registrar (ST4)</strong> post.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                <span class="hero-tag highlight">ST4 Renal Recruitment Ready</span>
+                <span class="hero-tag">Full IMT Equivalence Confirmed</span>
+              </div>
+            </div>
+
+            <div class="competency-checklist">
+              <div class="check-card">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <h4>Unselected Acute Medical Take (Tier 2)</h4>
+                  <p>Verified independent assessment, clinical prioritisation, and emergency stabilisation across ED, AMU, and inpatient medical wards.</p>
+                </div>
+              </div>
+
+              <div class="check-card">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <h4>Specialist Inpatient &amp; Outpatient Medicine</h4>
+                  <p>Demonstrated continuity of care in tertiary nephrology, multisystem internal medicine, geriatric medicine, and MDT coordination.</p>
+                </div>
+              </div>
+
+              <div class="check-card">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <h4>Invasive Procedures &amp; Resuscitation</h4>
+                  <p>Competence signed off alongside current UK Resuscitation Council ALS (2026) and extensive hands-on vascular access &amp; bedside skills.</p>
+                </div>
+              </div>
+
+              <div class="check-card">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <h4>Governance, Quality Improvement &amp; Teaching</h4>
+                  <p>Proven UK NHS two-cycle QIP delivery, departmental teaching leadership, and formal Postgraduate Certificate in Medical Education.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 4: COURSES & CERTIFICATIONS
+         ======================================================================== -->
+    <section id="courses" class="section section-tinted">
+      <div class="container">
+        <header class="section-header reveal">
+          <div class="section-kicker">04 &bull; Continuous Professional Development</div>
+          <h2 class="section-title">Specialist Courses &amp; Certifications</h2>
+          <p class="section-lead">
+            Targeted UK and international training spanning renal transplantation, medical education, and advanced resuscitation standards.
+          </p>
+        </header>
+
+        <div class="courses-grid">
+          <article class="card course-card reveal">
+            <span class="course-cat renal">Renal Specialty</span>
+            <h3 class="course-title">UCL Renal Transplantation Course</h3>
+            <p class="course-provider">University College London (UCL) — Certificate of Attendance</p>
+            <p style="font-size:0.87rem; color:var(--text-secondary);">
+              Deepened specialist knowledge in transplant immunology, immunosuppression stewardship, graft dysfunction, and complex glomerular/vasculitic overlap care.
+            </p>
+            <div class="course-date">
+              <span>Completed</span>
+              <strong>2026</strong>
+            </div>
+          </article>
+
+          <article class="card course-card reveal">
+            <span class="course-cat">Medical Education</span>
+            <h3 class="course-title">PGCert in Medical Education (60 Credits)</h3>
+            <p class="course-provider">HESG Medical Educators Development Programme (RCSEd Accredited)</p>
+            <p style="font-size:0.87rem; color:var(--text-secondary);">
+              Formal postgraduate educator training covering curriculum design, workplace-based assessment, feedback delivery, and simulation pedagogy.
+            </p>
+            <div class="course-date">
+              <span>Awarded</span>
+              <strong>October 2026</strong>
+            </div>
+          </article>
+
+          <article class="card course-card reveal">
+            <span class="course-cat">Medical Education</span>
+            <h3 class="course-title">2-Day Teach the Teacher Course for Doctors</h3>
+            <p class="course-provider">Oxford Medical Training, United Kingdom</p>
+            <p style="font-size:0.87rem; color:var(--text-secondary);">
+              Practical clinical teaching strategies directly applied to founding and delivering the Renal Resident Doctor Teaching Programme at New Cross Hospital.
+            </p>
+            <div class="course-date">
+              <span>Completed</span>
+              <strong>15 Feb 2026</strong>
+            </div>
+          </article>
+
+          <article class="card course-card reveal">
+            <span class="course-cat life-support">Resuscitation</span>
+            <h3 class="course-title">ALS Provider (UK Resuscitation Council)</h3>
+            <p class="course-provider">Resuscitation Council UK</p>
+            <p style="font-size:0.87rem; color:var(--text-secondary);">
+              Current UK NHS gold-standard certification in leading adult cardiac arrest management, peri-arrest arrhythmias, and human factors in emergencies.
+            </p>
+            <div class="course-date">
+              <span>Certified</span>
+              <strong>17 Jan 2026</strong>
+            </div>
+          </article>
+
+          <article class="card course-card reveal">
+            <span class="course-cat life-support">Resuscitation</span>
+            <h3 class="course-title">AHA BLS &amp; ACLS Provider</h3>
+            <p class="course-provider">American Heart Association</p>
+            <p style="font-size:0.87rem; color:var(--text-secondary);">
+              International Basic and Advanced Cardiovascular Life Support certification supporting high-acuity critical care and emergency response leadership.
+            </p>
+            <div class="course-date">
+              <span>Certified</span>
+              <strong>August 2025</strong>
+            </div>
+          </article>
+
+          <article class="card course-card reveal">
+            <span class="course-cat renal">Subspecialty Focus</span>
+            <h3 class="course-title">UK Kidney Association (UKKA) Member</h3>
+            <p class="course-provider">Membership Number: 4050</p>
+            <p style="font-size:0.87rem; color:var(--text-secondary);">
+              Active engagement with UK renal guidelines, clinical networks, and continuing education with a particular academic interest in <strong>Renal Vasculitis</strong>.
+            </p>
+            <div class="course-date">
+              <span>Status</span>
+              <strong>Active Member</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 5: RESEARCH & PUBLICATIONS
+         ======================================================================== -->
+    <section id="research" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <div class="section-kicker">05 &bull; Academic Scholarship</div>
+          <h2 class="section-title">Research &amp; Peer-Reviewed Publications</h2>
+          <p class="section-lead">
+            First-author PubMed-indexed clinical reports and national conference prize-winning research examining complex multisystem and immune-mediated pathology.
+          </p>
+        </header>
+
+        <div class="pub-list">
+          <!-- Publication 1 (2026) -->
+          <article class="card pub-card reveal">
+            <div>
+              <div class="pub-badges">
+                <span class="pub-badge indexed">2026</span>
+                <span class="pub-badge indexed">Peer-Reviewed Journal</span>
+                <span class="pub-badge indexed">Co-Author</span>
+              </div>
+              <h3 class="pub-title">Transdiaphragmatic intercostal hernia masquerading as pleural effusion and chest wall lipoma</h3>
+              <p class="pub-citation">
+                Tun WM, <strong>Lin HZ</strong>, Oo Y, et al. <em>Brunei International Medical Journal</em>. 2026; 22:22–26.
+              </p>
+              <div class="pub-ids">
+                <span>Brunei Int Med J 2026; 22:22-26</span>
+              </div>
+            </div>
+            <button class="copy-cite-btn" data-copy="Tun WM, Lin HZ, Oo Y, et al. Transdiaphragmatic intercostal hernia masquerading as pleural effusion and chest wall lipoma. Brunei Int Med J 2026; 22:22-26.">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Citation
+            </button>
+          </article>
+
+          <!-- Publication 2 (2025 Amyloidosis) -->
+          <article class="card pub-card reveal">
+            <div>
+              <div class="pub-badges">
+                <span class="pub-badge first-author">First Author</span>
+                <span class="pub-badge indexed">PubMed Indexed</span>
+                <span class="pub-badge indexed">August 2025</span>
+              </div>
+              <h3 class="pub-title">Multisystem Light Chain Amyloidosis: Diagnostic and Therapeutic Challenges</h3>
+              <p class="pub-citation">
+                <strong>Lin HZ</strong>, Ko KKK, Kandaswamy T, Chong VH, Tan J. <em>Cureus</em>. 2025 Aug 31;17(8):e91334.
+              </p>
+              <div class="pub-ids">
+                <span>DOI: 10.7759/cureus.91334</span> &bull;
+                <span>PMID: 41035599</span> &bull;
+                <span>PMCID: PMC12482975</span>
+              </div>
+            </div>
+            <button class="copy-cite-btn" data-copy="Lin HZ, Ko KKK, Kandaswamy T, Chong VH, Tan J. Multisystem Light Chain Amyloidosis: Diagnostic and Therapeutic Challenges. Cureus. 2025 Aug 31;17(8):e91334. doi: 10.7759/cureus.91334. PMID: 41035599; PMCID: PMC12482975">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Citation
+            </button>
+          </article>
+
+          <!-- Publication 3 (2025 Myopathy/Rhabdomyolysis) -->
+          <article class="card pub-card reveal">
+            <div>
+              <div class="pub-badges">
+                <span class="pub-badge first-author">First Author</span>
+                <span class="pub-badge indexed">PubMed Indexed</span>
+                <span class="pub-badge indexed">May 2025</span>
+              </div>
+              <h3 class="pub-title">Dermatomyositis, Rhabdomyolysis, and Statin-Induced Myopathy: A Case Report Illustrating the Spectrum of Myopathy</h3>
+              <p class="pub-citation">
+                <strong>Lin HZ</strong>, Oo Y, Khay SL, Ijaz A, Chong VH, Tan J. <em>Cureus</em>. 2025 May 26;17(5):e84854.
+              </p>
+              <div class="pub-ids">
+                <span>DOI: 10.7759/cureus.84854</span> &bull;
+                <span>PMID: 40568292</span> &bull;
+                <span>PMCID: PMC12196483</span>
+              </div>
+            </div>
+            <button class="copy-cite-btn" data-copy="Lin HZ, Oo Y, Khay SL, Ijaz A, Chong VH, Tan J. Dermatomyositis, Rhabdomyolysis, and Statin-Induced Myopathy: A Case Report Illustrating the Spectrum of Myopathy. Cureus. 2025 May 26;17(5):e84854. doi: 10.7759/cureus.84854. PMID: 40568292; PMCID: PMC12196483">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Citation
+            </button>
+          </article>
+
+          <!-- Publication 4 (2020 Award) -->
+          <article class="card pub-card reveal">
+            <div>
+              <div class="pub-badges">
+                <span class="pub-badge award">Best Paper Award — 2nd Prize</span>
+                <span class="pub-badge indexed">National Congress (2020)</span>
+              </div>
+              <h3 class="pub-title">Aspartate Aminotransferase / Platelet Count Ratio in Severity of Dengue Infection</h3>
+              <p class="pub-citation">
+                Presented at the <strong>48th Myanmar Health Research Congress (2020)</strong> &bull; Awarded <strong>Best Paper Award (2nd Prize)</strong> at the 67th Myanmar Medical Conference.
+              </p>
+            </div>
+            <button class="copy-cite-btn" data-copy="Lin HZ. Aspartate Aminotransferase/Platelet Count Ratio in Severity of Dengue Infection. 48th Myanmar Health Research Congress, 2020 (Best Paper Award - 2nd Prize, 67th Myanmar Medical Conference).">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Citation
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 6: QUALITY IMPROVEMENT PROJECT (QIP)
+         ======================================================================== -->
+    <section id="qip" class="section section-tinted">
+      <div class="container">
+        <header class="section-header reveal">
+          <div class="section-kicker">06 &bull; Patient Safety &amp; Clinical Governance</div>
+          <h2 class="section-title">NHS Quality Improvement Project</h2>
+          <p class="section-lead">
+            A structured, two-cycle Plan–Do–Study–Act (PDSA) project elevating recognition, structured assessment, and escalation of acutely deteriorating renal patients.
+          </p>
+        </header>
+
+        <!-- QIP Overview & SMART Aims -->
+        <div class="qip-hero-card reveal">
+          <div class="qip-setting">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Renal Wards C22, C24, C25 &amp; Renal Dialysis Unit &bull; New Cross Hospital, Wolverhampton
+          </div>
+          <h3 class="qip-title">Improving the Effective Utilisation and Documentation of ABCDE Assessment in Acutely Deteriorating Patients on the Renal Ward</h3>
+
+          <div class="smart-grid">
+            <div class="smart-item">
+              <span class="smart-letter">S</span>
+              <h4>Specific</h4>
+              <p>Improve ABCDE clinical confidence and structured documentation.</p>
+            </div>
+            <div class="smart-item">
+              <span class="smart-letter">M</span>
+              <h4>Measurable</h4>
+              <p>Target a 30% relative improvement from baseline audit findings.</p>
+            </div>
+            <div class="smart-item">
+              <span class="smart-letter">A</span>
+              <h4>Achievable</h4>
+              <p>Driven through multidisciplinary simulation teaching and visual prompts.</p>
+            </div>
+            <div class="smart-item">
+              <span class="smart-letter">R</span>
+              <h4>Relevant</h4>
+              <p>Directly strengthens patient safety and timely clinical escalation.</p>
+            </div>
+            <div class="smart-item">
+              <span class="smart-letter">T</span>
+              <h4>Time-Bound</h4>
+              <p>Structured delivery and re-audit completed over a 3-month window.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Cycle PDSA Breakdown -->
+        <div class="pdsa-grid">
+          <article class="card pdsa-card reveal">
+            <div class="pdsa-header">
+              <span class="pdsa-num">PDSA Cycle 1</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Baseline &amp; Barriers</span>
+            </div>
+            <p class="pdsa-step"><strong>Plan:</strong> Quantify current ward practice and staff confidence.</p>
+            <p class="pdsa-step"><strong>Do:</strong> Retrospective audit of 15 acutely deteriorating renal patients alongside a confidence survey of doctors, nurses, and HCAs.</p>
+            <p class="pdsa-step"><strong>Study:</strong> Established baseline (<strong>0% complete ABCDE documentation</strong>) and mapped workflow barriers.</p>
+            <p class="pdsa-step"><strong>Act:</strong> Defined priority missing domains (glucose, temperature, exposure, capillary refill) and designed targeted interventions.</p>
+          </article>
+
+          <article class="card pdsa-card reveal">
+            <div class="pdsa-header">
+              <span class="pdsa-num">PDSA Cycle 2</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Education, Prompts &amp; Sustainability</span>
+            </div>
+            <p class="pdsa-step"><strong>Plan:</strong> Address identified knowledge gaps and embed ABCDE cognitive aids at the point of care.</p>
+            <p class="pdsa-step"><strong>Do:</strong> Delivered focused 20-minute multidisciplinary simulation sessions and placed bespoke ABCDE prompt posters and stickers across nurses' stations, the doctors' office, and treatment rooms.</p>
+            <p class="pdsa-step"><strong>Study:</strong> Re-audited documentation compliance rates and staff confidence against Cycle 1 baseline.</p>
+            <p class="pdsa-step"><strong>Act:</strong> Standardised an ABCDE documentation proforma and handed over to ward governance for lasting sustainability.</p>
+          </article>
+        </div>
+
+        <!-- Personal Leadership Role in QIP -->
+        <div class="qip-role-box reveal">
+          <strong>My Contribution &amp; Sustainability Strategy:</strong> Actively involved across the full QI lifecycle — identifying the clinical safety gap, designing the methodology, conducting baseline audit data collection and analysis, developing and delivering multidisciplinary simulation sessions, creating ABCDE visual prompts, coordinating ward implementation, and leading the re-audit. Embedded long-term sustainability through resident doctor induction, ongoing education, and scheduled governance audits.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 7: LEADERSHIP & MANAGEMENT SKILLS
+         ======================================================================== -->
+    <section id="leadership" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <div class="section-kicker">07 &bull; Registrar-Level Capability</div>
+          <h2 class="section-title">Leadership &amp; Management Skills</h2>
+          <p class="section-lead">
+            Demonstrated educational initiative, acute clinical leadership on the Tier 2 rota, multidisciplinary coordination, and sustained service improvement.
+          </p>
+        </header>
+
+        <div class="leadership-grid">
+          <article class="card lead-card reveal">
+            <div class="lead-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Founder &amp; Lead — Renal Resident Doctor Teaching Programme</h3>
+            <p>
+              Established and lead a structured weekly departmental teaching programme at The Royal Wolverhampton NHS Trust. Responsible for organising the rota, recruiting specialist speakers, gathering trainee feedback to identify curriculum gaps, and ensuring consistent delivery aligned with departmental priorities.
+            </p>
+            <div class="lead-highlight">Impact: Strengthened multidisciplinary renal education and resident professional development.</div>
+          </article>
+
+          <article class="card lead-card reveal">
+            <div class="lead-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Tier 2 GIM On-Call &amp; Emergency Leadership</h3>
+            <p>
+              Lead the clinical assessment and initial management of acutely unwell medical patients on the Tier 2 General Internal Medicine on-call rota (competent for Tier 3 GIM rota). Confidently prioritise high-acuity workloads, direct resuscitation and sepsis responses, and supervise junior colleagues to guarantee safe, timely care.
+            </p>
+            <div class="lead-highlight">Impact: Safe clinical escalation and decisive leadership across ED, AMU, and inpatient wards.</div>
+          </article>
+
+          <article class="card lead-card reveal">
+            <div class="lead-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Multidisciplinary Coordination &amp; Mentoring</h3>
+            <p>
+              Partner seamlessly with consultants, specialist renal nurses, allied health professionals, and surgical/medical specialty teams to deliver holistic care and efficient discharge planning. Foster a supportive learning environment through bedside teaching, case-based discussions, and mentoring students and junior doctors.
+            </p>
+            <div class="lead-highlight">Impact: Cohesive MDT ward rounds across both NHS and tertiary international hospitals.</div>
+          </article>
+
+          <article class="card lead-card reveal">
+            <div class="lead-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Clinical Governance &amp; Service Development</h3>
+            <p>
+              Actively drive clinical audit, quality improvement governance, and evidence-based guideline implementation. Committed to translating frontline safety observations into measurable, sustainable ward-level standards that protect vulnerable renal patients.
+            </p>
+            <div class="lead-highlight">Impact: Standardised ABCDE proforma adopted into renal ward governance &amp; induction.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         RECRUITMENT CALLOUT (SPAM-SAFE — NO EMAIL INCLUDED)
+         ======================================================================== -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="recruitment-cta reveal">
+          <div class="privacy-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Privacy Notice: Email address intentionally omitted to prevent automated spam
+          </div>
+          <h2>Available for NHS Renal Registrar (ST4 / Trust Grade) Opportunities</h2>
+          <p>
+            Based in Wolverhampton, West Midlands, UK. Full documentation—including the signed Alternative Certificate of Competence, GMC registration verification (8144238), MRCP (UK) diploma, PGCert transcript, and structured clinical references—is available immediately through <strong>Oriel</strong>, <strong>NHS Jobs</strong>, or Trust Medical Recruitment channels.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem;">
+            <button class="btn btn-primary" data-copy="Dr. Htet Zaw Lin — GMC: 8144238 | UKKA: 4050 | MRCP (UK) | Alternative Competency Signed Off">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Verification Summary
+            </button>
+            <button class="btn btn-glass" id="footerPrintBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Print / Save Portfolio PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Dr. Htet Zaw Lin</strong> &bull; MBBS, M.Med.Sc (Internal Medicine), MRCP (UK), PGCert MedEd &bull; GMC 8144238</p>
+      <p style="margin-top:0.35rem; font-size:0.8rem;">Wolverhampton, West Midlands, United Kingdom &bull; NHS Renal Medicine Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <!-- ========================================================================
+       PURE VANILLA JAVASCRIPT (NO FRAMEWORKS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. THEME TOGGLE (LIGHT / DARK CLINICAL MODE WITH SYSTEM PREFERENCE)
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      function applyTheme(theme) {
+        rootEl.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem("hzl-portfolio-theme", theme);
+        } catch (err) {
+          /* Ignore storage restrictions in sandboxed environments */
+        }
+
+        if (theme === "dark") {
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        } else {
+          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      // Load saved theme or default to light editorial mode
+      let initialTheme = "light";
+      try {
+        const stored = localStorage.getItem("hzl-portfolio-theme");
+        if (stored === "dark" || stored === "light") {
+          initialTheme = stored;
+        }
+      } catch (err) {
+        initialTheme = "light";
+      }
+      applyTheme(initialTheme);
+
+      themeToggleBtn.addEventListener("click", function () {
+        const current = rootEl.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* ----------------------------------------------------------------------
+         2. MOBILE NAVIGATION DRAWER
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      mobileMenuBtn.addEventListener("click", function () {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileDrawer.classList.remove("open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. READING PROGRESS BAR, HEADER ELEVATION & SCROLL-SPY NAVIGATION
+         ---------------------------------------------------------------------- */
+      const scrollProgress = document.getElementById("scrollProgress");
+      const siteHeader = document.getElementById("siteHeader");
+      const navLinks = document.querySelectorAll(".nav-links .nav-link");
+      const sections = document.querySelectorAll("main section[id]");
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        scrollProgress.style.width = Math.min(100, Math.max(0, progress)) + "%";
+        siteHeader.classList.toggle("scrolled", scrollTop > 24);
+
+        // Update active navigation pill based on current viewport section
+        let activeId = "";
+        sections.forEach(function (sec) {
+          const top = sec.offsetTop - 130;
+          if (scrollTop >= top) {
+            activeId = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          const target = link.getAttribute("href").replace("#", "");
+          link.classList.toggle("active", target === activeId);
+        });
+      }
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
+      /* ----------------------------------------------------------------------
+         4. INTERACTIVE EXPERIENCE FILTER (ALL / UK NHS / OVERSEAS)
+         ---------------------------------------------------------------------- */
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const timelineItems = document.querySelectorAll(".timeline-item");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const selected = btn.getAttribute("data-filter");
+
+          filterButtons.forEach(function (b) {
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", String(isActive));
+          });
+
+          timelineItems.forEach(function (item) {
+            const category = item.getAttribute("data-category");
+            const shouldShow = selected === "all" || category === selected;
+            item.classList.toggle("hidden", !shouldShow);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. INTERSECTION OBSERVER SCROLL REVEAL
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -35px 0px" }
+        );
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("visible");
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. SAFE CLIPBOARD COPY (IFRAME-COMPATIBLE execCommand) + TOAST
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2800);
+      }
+
+      function copyTextSafely(text) {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.top = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          if (copied) {
+            showToast("Copied to clipboard");
+          } else {
+            showToast("Unable to copy automatically");
+          }
+        } catch (err) {
+          showToast("Unable to copy automatically");
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          const textToCopy = el.getAttribute("data-copy");
+          if (textToCopy) copyTextSafely(textToCopy);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. PRINT / SAVE AS PDF ACTIONS
+         ---------------------------------------------------------------------- */
+      function triggerPrint() {
+        window.print();
+      }
+
+      document.getElementById("printBtn").addEventListener("click", triggerPrint);
+      document.getElementById("footerPrintBtn").addEventListener("click", triggerPrint);
+    })();
+  </script>
+</body>
+</html>
